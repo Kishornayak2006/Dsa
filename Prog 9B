@@ -1,0 +1,60 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <ctype.h>
+#define MAX_SIZE 100
+
+int stack[MAX_SIZE], top;
+
+void push(int val) {
+    if (top == MAX_SIZE - 1) {
+        printf("Error: Stack overflow.\n");
+        exit(1);
+    }
+    top++;
+    stack[top] = val;
+}
+
+int pop() {
+    if (top == -1) {
+        printf("Error: Invalid expression \n");
+        exit(1);
+    }
+    return stack[top--];
+}
+
+int evaluatePostfix(char expr[]) {
+    top = -1;
+    int result;
+    for (int i = 0; expr[i] != '\0'; i++) {
+        if (isdigit(expr[i])) {
+            push(expr[i] - '0');
+        } else {
+            int val2 = pop();
+            int val1 = pop();
+            switch (expr[i]) {
+                case '+': result = val1 + val2; break;
+                case '-': result = val1 - val2; break;
+                case '*': result = val1 * val2; break;
+                case '/':
+                    if (val2 == 0) {
+                        printf("Error: Division by zero.\n");
+                        exit(1);
+                    }
+                    result = val1 / val2; break;
+                default:
+                    printf("Invlid Operator"); exit(1);
+            }
+            push(result);
+        }
+    }
+    return pop();
+}
+
+int main() {
+    char expression[50];
+    printf("Enter the postfix expression:\n");
+    scanf("%s", expression);
+    int result = evaluatePostfix(expression);
+    printf("Evaluated Result:   %d\n", result);
+    return 0;
+}
