@@ -1,0 +1,39 @@
+#include <stdio.h>
+
+int binarySearchRecursive(int arr[], int low, int high, int target) {
+    if (low > high) {
+        return -1;
+    }
+    int mid = low + (high - low) / 2;
+    if (arr[mid] == target) {
+        return mid;
+    }
+    if (arr[mid] > target) {
+        return binarySearchRecursive(arr, low, mid - 1, target);
+    }
+    return binarySearchRecursive(arr, mid + 1, high, target);
+}
+
+int main() {
+    int n, target, result;
+    printf("Enter the number of students: ");
+    scanf("%d", &n);
+    if (n <= 0) {
+        printf("Invalid number of students.\n");
+        return 1;
+    }
+    int roll_numbers[n];
+    printf("Enter %d student roll numbers in SORTED order:\n", n);
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &roll_numbers[i]);
+    }
+    printf("Enter the roll number to search: ");
+    scanf("%d", &target);
+    result = binarySearchRecursive(roll_numbers, 0, n - 1, target);
+    if (result != -1) {
+        printf("\nRoll number %d found at position %d (index %d).\n", target, result + 1, result);
+    } else {
+        printf("\nRoll number %d is not present in the list.\n", target);
+    }
+    return 0;
+}
