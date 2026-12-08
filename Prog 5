@@ -1,0 +1,150 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *next;
+};
+
+struct Node *last = NULL;
+
+/* Insert at the end */
+void insertEnd(int value) {
+    struct Node *newNode;
+    newNode = (struct Node *)malloc(sizeof(struct Node));
+    newNode->data = value;
+    if (last == NULL) {
+        last = newNode;
+        last->next = last;
+    } else {
+        newNode->next = last->next;
+        last->next = newNode;
+        last = newNode;
+    }
+}
+
+/* Delete from the front */
+void deleteFront() {
+    struct Node *temp;
+
+    if (last == NULL) {
+        printf("List is empty\n");
+        return;
+    }
+
+    temp = last->next;
+
+    if (last == temp) {
+        last = NULL;
+    } else {
+        last->next = temp->next;
+    }
+
+    printf("Deleted bus stop: %d\n", temp->data);
+    free(temp);
+}
+
+/* Delete a specific bus stop */
+void deleteKey(int key) {
+    struct Node *current, *previous;
+
+    if (last == NULL) {
+        printf("List is empty\n");
+        return;
+    }
+    current = last->next;
+    previous = last;
+    do {
+        if (current->data == key) {
+            if (current == last && current == last->next) {
+                last = NULL;
+            } else {
+                previous->next = current->next;
+                if (current == last)
+                    last = previous;
+            }
+            free(current);
+            printf("Bus stop %d deleted\n", key);
+            return;
+        }
+        previous = current;
+        current = current->next;
+    } while (current != last->next);
+    printf("Bus stop %d not found\n", key);
+}
+
+/* Display alternate bus stops */
+void displayAlternate() {
+    struct Node *temp;
+    int count = 1;
+    if (last == NULL) {
+        printf("List is empty\n");
+        return;
+    }
+    temp = last->next;
+    printf("Alternate bus stops: ");
+    do {
+        if (count % 2 != 0)
+            printf("%d ", temp->data);
+        temp = temp->next;
+        count++;
+    } while (temp != last->next);
+    printf("\n");
+}
+
+/* Display all stops */
+void display() {
+    struct Node *temp;
+    if (last == NULL) {
+        printf("List is empty\n");
+        return;
+    }
+    temp = last->next;
+    printf("Bus stops: ");
+    do {
+        printf("%d ", temp->data);
+        temp = temp->next;
+    } while (temp != last->next);
+    printf("\n");
+}
+
+int main() {
+    int choice, value;
+    while (1) {
+        printf("\n--- Circular Singly Linked List ---\n");
+        printf("1. Insert at End\n");
+        printf("2. Delete from Front\n");
+        printf("3. Delete by Stop ID\n");
+        printf("4. Display Alternate Stops\n");
+        printf("5. Display All Stops\n");
+        printf("6. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+        switch (choice) {
+            case 1:
+                printf("Enter Stop ID: ");
+                scanf("%d", &value);
+                insertEnd(value);
+                break;
+            case 2:
+                deleteFront();
+                break;
+            case 3:
+                printf("Enter Stop ID to delete: ");
+                scanf("%d", &value);
+                deleteKey(value);
+                break;
+            case 4:
+                displayAlternate();
+                break;
+            case 5:
+                display();
+                break;
+            case 6:
+                exit(0);
+            default:
+                printf("Invalid choice\n");
+        }
+    }
+    return 0;
+}
